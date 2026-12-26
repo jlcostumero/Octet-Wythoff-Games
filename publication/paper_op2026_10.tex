@@ -1,0 +1,485 @@
+% ============================================================================
+% OP-2026-10 — Exact 2-Adic P-Position Preservation and Sprague-Grundy
+% Perturbations in Step-Bounded Odd-Pile Diagonal Nim
+% Compilation: Tectonic 0.17.0
+% ============================================================================
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[top=2.1cm,bottom=2.1cm,left=1.8cm,right=1.8cm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage[sort&compress,numbers]{natbib}
+\usepackage{xurl}
+\usepackage{placeins}
+\usepackage[colorlinks=true,
+            linkcolor=MidnightBlue,
+            citecolor=MidnightBlue,
+            urlcolor=MidnightBlue,
+            pdfauthor={José Luis Costumero Burgos},
+            pdftitle={Exact 2-Adic P-Position Preservation and Sprague-Grundy Perturbations in Step-Bounded Odd-Pile Diagonal Nim}]{hyperref}
+\usepackage{cleveref}
+
+% Mathematical theorem environments
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% SSOT: algorithmically generated macros from salidas/summary_metrics.json
+\input{metrics_macros.tex}
+
+% --- HEADERS & FOOTERS ---
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyhead[L]{\small \textit{Preprint Working Paper $\cdot$ Combinatorial Game Theory \& Experimental Mathematics}}
+\fancyhead[R]{\small \textbf{OP-2026-10} $\cdot$ \today}
+\fancyfoot[L]{\small \textit{JL Costumero Burgos $\cdot$ Step-Bounded Odd-Pile Diagonal Nim}}
+\fancyfoot[R]{\small Page \thepage}
+
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{0pt}
+\setlength{\tabcolsep}{3.5pt}
+\emergencystretch 3em
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{figures/}}
+
+\DeclareMathOperator{\mex}{mex}
+\DeclareMathOperator{\odd}{odd}
+
+\begin{document}
+
+% --- METADATA HEADER ---
+\begin{flushleft}
+{\footnotesize \textbf{WORKING PAPER SERIES $\cdot$ OCTET-PASCAL RESEARCH CLUSTER} $\cdot$ \textbf{OP-2026-10}} \\
+{\footnotesize Date: \today{} $\cdot$ Preprint v1.0.0 $\cdot$ License: \href{https://creativecommons.org/licenses/by/4.0/}{CC-BY-4.0}}
+\end{flushleft}
+\vspace{0.5em}
+\hrule height 1.2pt
+\vspace{0.9em}
+
+% --- TITLE & AUTHOR ---
+\begin{center}
+{\LARGE \textbf{Exact $2$-Adic $\mathcal{P}$-Position Preservation and Sprague--Grundy Perturbations in Step-Bounded Odd-Pile Diagonal Nim}}\\[0.7em]
+{\normalsize \textbf{José Luis Costumero Burgos}\footnote{Independent Researcher, Madrid, Spain. ORCID: \href{https://orcid.org/0009-0009-6913-6954}{0009-0009-6913-6954}. All exact arithmetic engines, verification tests, OEIS tables, and SHA-256 manifests are openly archived at \url{https://github.com/jlcostumero/Octet-Wythoff-Games}.}}\\[0.3em]
+{\small \textit{Independent Mathematical Research $\cdot$ Madrid, Spain}}\\[0.3em]
+{\small \today}
+\end{center}
+\vspace{0.7em}
+
+% --- STRUCTURED ABSTRACT ---
+\begin{center}
+\begin{minipage}{0.94\textwidth}
+\small
+\noindent\textbf{Abstract.}
+We study the impartial combinatorial game $\Gamma_{d,s}$ of \emph{Step-Bounded Odd-Pile Diagonal Nim}, played on an odd number of heaps $d = 2m+1 \ge 3$ in $\mathbb{Z}_{\ge 0}^d$, in which a player may remove $r \in \{1,\dots,s\}$ tokens from a single heap or remove the same number $r \in \{1,\dots,s\}$ of tokens simultaneously from all $d$ heaps. In $d=3$, these move vectors coincide with the three tetrahedral axial steps and the octahedral body-diagonal step of the directed $3$D Octet Truss lattice. Previously, to our knowledge, the losing positions ($\mathcal{P}$-positions) of $\Gamma_{d,s}$ were known to coincide with those of $s$-step subtraction Nim $\mathcal{Q}_{d,s} = \{\mathbf{x} : \bigoplus_{i=1}^d (x_i \bmod (s+1)) = 0\}$ only at the two opposite endpoints $s=1$ (Dufour and Heubach, \emph{Integers} 26, 2026) and $s=\infty$ (Duch\^ene and Gravier, 2009; Li and Wu, 2021). We resolve all intermediate step bounds $s \ge 1$ and all odd dimensions $d \ge 3$ by proving two complete $2$-adic classifications. Writing $s+1 = k \cdot 2^j$ with $k \ge 1$ odd and $j \ge 0$, we prove that $\mathcal{P}_{d,s} = \mathcal{Q}_{d,s}$ if and only if $k \in \{1, 3, 5, 7\}$ (Theorem~\ref{thm:p_classification}, corresponding to OEIS \texttt{A029750} and \texttt{A385396}), whereas the full Sprague--Grundy function satisfies $G_{d,s} \equiv G_{\mathrm{Nim},d,s}$ if and only if $k = 1$, i.e., $s = 2^j - 1$ (Theorem~\ref{thm:g_classification}). Consequently, the infinite zero-density family $k \in \{3, 5, 7\}$ yields games that are $\mathcal{P}$-equivalent to $s$-step $d$-pile Nim in isolation yet $\mathcal{G}$-inequivalent in disjunctive sums. For $d=3, s=2$, we prove an exact global closed form for $G_{3,2}(i,j,k)$ (Theorem~\ref{thm:s2_closed_form}) that reconciles eventual $1$D period-$3$ locking along fixed-pile lines with the absence of any global single-axis period in $\mathbb{Z}_{\ge 0}^3$. Exact arbitrary-precision computations on $[0, \ValGridDThreeBoxL]^3$ ($\ValGridDThreeTotalNodes$ nodes per step) and $2 \le s \le \ValGridDThreeCatalogMaxS$ characterize first-defect layers, non-uniform Grundy jumps, and joint shift-mismatch geometry.
+\vspace{0.45em}
+
+\noindent\textbf{Keywords:} Impartial combinatorial games; Sprague--Grundy function; Step-bounded subtraction Nim; Odd-pile Wythoff games; $2$-adic classification; $\mathcal{P}$-position preservation; OEIS \texttt{A029750}; OEIS \texttt{A385396}. \\
+\noindent\textbf{MSC 2020:} 91A46 (Combinatorial games), 05A15 (Exact enumeration problems), 11A63 (Radix representation).
+\end{minipage}
+\end{center}
+\vspace{0.6em}
+\hrule height 0.6pt
+\vspace{0.8em}
+
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+In impartial combinatorial game theory, one of the most classical questions is how adjoining a symmetric multi-heap move perturbs Bouton's binary XOR solution of multi-pile Nim~\cite{bouton1901nim}. In two heaps ($d = 2$), adjoining the unbounded equal-removal diagonal move $(i, j) \to (i-r, j-r)$ transforms Nim into Wythoff's game, shattering the diagonal losing set $\{(i,i)\}$ into complementary Beatty rays governed by the golden ratio $\phi = (1+\sqrt{5})/2$~\cite{fraenkel1982wythoff,blass1990sprague}. When one lifts this construction to $d \ge 3$ heaps, however, the parity of $d$ intervenes dramatically.
+
+Our investigation is geometrically motivated by the directed three-dimensional \emph{Octet Truss} lattice studied in our earlier work~\cite{costumero2026deformed}, where forward paths propagate along the three tetrahedral axial vectors $\mathbf{e}_1, \mathbf{e}_2, \mathbf{e}_3$ and interfere across the octahedral void diagonal $\mathbf{1}_3 = (1,1,1)$. Passing from the scalar recurrence ring of~\cite{costumero2026deformed} to the impartial-game $\mex$ operator on $\mathbb{Z}_{\ge 0}^3$ yields a natural subtraction game whose backward move vectors are $\{-r\mathbf{e}_1, -r\mathbf{e}_2, -r\mathbf{e}_3, -r\mathbf{1}_3\}$. To avoid any lexical confusion with Guy and Smith's \emph{octal games}~\cite{guy1956gvalues}, we refer to the general $d$-dimensional family with step bound $s \ge 1$ as \emph{Step-Bounded Odd-Pile Diagonal Nim}, denoted $\Gamma_{d,s}$.
+
+A remarkable feature of $\Gamma_{d,s}$ for odd $d = 2m+1 \ge 3$ is that the two opposite endpoints of the step bound $s \in \mathbb{Z}_{\ge 1} \cup \{\infty\}$ have appeared independently in two separate branches of the combinatorial game theory literature, and \emph{both} endpoints preserve the losing positions of $s$-step subtraction Nim:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Unbounded endpoint ($s = \infty$):} Duch\^ene and Gravier~\cite{duchene2009geometrical} and Li and Wu~\cite{li2021oddwythoff} proved that in $(2m+1)$-dimensional Wythoff's game (single-heap Nim moves plus unbounded main-diagonal moves $(r,\dots,r)$, $r \ge 1$), the $\mathcal{P}$-positions coincide identically with Bouton's Nim zeroes $\{(x_1,\dots,x_d) \in \mathbb{Z}_{\ge 0}^d : x_1 \oplus \dots \oplus x_d = 0\}$, whose rescaled limit in $d=3$ is the Sierpi\'nski tetrahedron. (For general $N$-heap Wythoff variants that break this parity barrier by allowing unequal multi-heap removals or subsets of up to $d-1$ heaps, see Fraenkel~\cite{fraenkel1998heap}, Fraenkel and Zusman~\cite{fraenkel2001newheap}, and Sun and Zeilberger~\cite{sun2004fraenkel}.)
+  \item \textbf{Unit-step endpoint ($s = 1$):} In the framework of Moore's $\mathrm{Nim}_k$~\cite{moore1910nimk,jenkyns1980nimk} and its slow/exact variants~\cite{boros2018exactknim,boros2020propernim}, Dufour and Heubach~\cite{dufour2026slowanim} recently introduced \emph{Slow $A$-Nim}, in which a player selects $a \in A$ heaps and removes exactly one token ($s=1$) from each. For $A = \{1, d\}$ with $d$ odd (their Theorem~2(1)), they proved that the $\mathcal{P}$-positions are precisely the tuples of even total sum, $\sum_{i=1}^d x_i \equiv 0 \pmod 2$, which coincides with $\mathcal{Q}_{d,1}$.
+\end{itemize}
+
+A naive interpolation between $s = 1$~\cite{dufour2026slowanim} and $s = \infty$~\cite{duchene2009geometrical,li2021oddwythoff} might suggest that for every odd $d \ge 3$ and every finite step bound $s \ge 1$, adjoining the $s$-bounded main diagonal leaves the $\mathcal{P}$-positions of $s$-step $d$-pile Nim unchanged. In this paper we show that this interpolation fails sharply and exhibits a rich $2$-adic structure.
+
+\subsection*{Related Literature and Scope}
+Position-independent vector move sets on $\mathbb{Z}_{\ge 0}^d$ belong to the class of \emph{invariant subtraction games} initiated by Golomb~\cite{golomb1966takeaway} and formalized by Duch\^ene and Rigo~\cite{duchene2010invariant}, Larsson, Hegarty, and Fraenkel~\cite{larsson2011invariant}, and Larsson~\cite{larsson2012star}; their computational complexity and cellular-automaton defect propagation were studied by Gurvich and Vyalyi~\cite{gurvich2021hardness}. Criteria for adjoining or restricting moves while preserving $\mathcal{P}$-positions ($\mathcal{P}$-equivalence without necessarily preserving the full Sprague--Grundy function) were developed by Duch\^ene, Fraenkel, Nowakowski, and Rigo~\cite{duchene2010preserving}, Ho~\cite{ho2012preserving}, and Gurvich~\cite{gurvich2012further}. Step-restricted Wythoff games have been analyzed primarily in $d=2$ heaps, notably by Liu, Li, and Li~\cite{liu2011restricted} (bounded single-heap moves, unbounded diagonal) and Miyadera et al.~\cite{miyadera2017ryuo} (generalized Ry\=u\=o Nim with bounded $L^1$-diagonal in $d=2$, and unbounded single-heap Nim plus unit $2$- or $3$-heap moves in $d=3$). To the best of our knowledge, no prior occurrences of the finite-$s$ classification for $\Gamma_{d,s}$ ($d \ge 3$ odd, $2 \le s < \infty$) were located in the surveyed literature or in the corresponding OEIS entries (\texttt{A029750}, \texttt{A385396}).
+
+\subsection*{Summary of Main Results}
+Writing $s + 1 = k \cdot 2^j$ with $k = \odd(s+1) \ge 1$ odd and $j = v_2(s+1) \ge 0$, our main contributions are:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Exact $\mathcal{P}$-position classification for all odd $d \ge 3$ (Theorem~\ref{thm:p_classification}):} $\mathcal{P}_{d,s} = \mathcal{Q}_{d,s}$ if and only if $k \in \{1, 3, 5, 7\}$. The sufficiency proof reduces any odd $d \ge 3$ to the odd-multiplicity residue support in $\mathbb{Z}/k\mathbb{Z}$ (exhaustively verified in $d=7$ with $\ValThmOneDSevenCollisions$ collisions); necessity for every odd $k \ge 9$ is established by the single explicit witness $(3,4,7,0,\dots,0)$ scaled by $2^j$ with step $r = 6 \cdot 2^j$.
+  \item \textbf{Exact Sprague--Grundy classification for all odd $d \ge 3$ (Theorem~\ref{thm:g_classification}):} $G_{d,s} \equiv G_{\mathrm{Nim},d,s}$ on $\mathbb{Z}_{\ge 0}^d$ if and only if $k = 1$ ($s = 2^j - 1$, Mersenne step bounds). Necessity for every odd $k \ge 3$ follows from the explicit colliding move $\mathbf{p} = (2^j k, 2^j(k+1), 2^j(k-1), s+1, \dots, s+1) \to \mathbf{p} - 2^{j+1}\mathbf{1}_d$. Thus $k \in \{3, 5, 7\}$ forms an infinite zero-density family of odd-pile games that are $\mathcal{P}$-equivalent yet $\mathcal{G}$-inequivalent to $s$-step Nim.
+  \item \textbf{Exact closed form and cone-crease periodicity for $d=3, s=2$ (Theorem~\ref{thm:s2_closed_form}):} We prove $G_{3,2}(i,j,k) = 3 + (\min(i,j,k) \bmod 3)$ whenever $\{i\bmod 3, j\bmod 3, k\bmod 3\} = \{0,1,2\}$ and $G_{3,2}(i,j,k) = G_{\mathrm{Nim},3,2}(i,j,k)$ otherwise, explaining why every $1$D line with two fixed heaps locks onto period $3$ for $i \ge \min(j,k)$ while no global single-axis period $(T,0,0)$ exists in $[m_0,\infty)^3$.
+  \item \textbf{Exact integer computational anatomy (Section~\ref{sec:experiments}):} Using arbitrary-precision Python integer bitmasks on $[0,\ValGridDThreeBoxL]^3$ ($\ValGridDThreeTotalNodes$ nodes per $s$) and $2 \le s \le \ValGridDThreeCatalogMaxS$, we catalog minimal first-defect layers, non-uniform Grundy jumps, discrepancy densities $\rho_G, \rho_{\mathcal{P}}$, and joint $3$D shift-mismatch rates.
+\end{enumerate}
+
+% ============================================================================
+\section{Definitions and Preliminaries}
+\label{sec:definitions}
+
+\begin{definition}[Step-Bounded Odd-Pile Diagonal Nim $\Gamma_{d,s}$]
+Fix an odd integer $d = 2m+1 \ge 3$ and a step bound $s \in \mathbb{Z}_{\ge 1} \cup \{\infty\}$. A state of $\Gamma_{d,s}$ is a $d$-tuple $\mathbf{x} = (x_1,\dots,x_d) \in \mathbb{Z}_{\ge 0}^d$, with terminal state $\mathbf{0} = (0,\dots,0)$. Letting $\mathbf{e}_1,\dots,\mathbf{e}_d$ be the standard basis vectors and $\mathbf{1}_d = (1,\dots,1)$, the set of legal options from $\mathbf{x}$ is
+\begin{equation}
+  \label{eq:move_set}
+  \mathcal{M}_{d,s}(\mathbf{x})
+  = \Big\{\mathbf{x} - r\mathbf{e}_i \;\Big|\; 1 \le i \le d,\; 1 \le r \le \min(s, x_i)\Big\}
+  \;\cup\;
+  \Big\{\mathbf{x} - r\mathbf{1}_d \;\Big|\; 1 \le r \le \min\big(s, \min_{1 \le i \le d} x_i\big)\Big\}.
+\end{equation}
+The Sprague--Grundy function $G_{d,s} : \mathbb{Z}_{\ge 0}^d \to \mathbb{Z}_{\ge 0}$ is defined recursively by
+\begin{equation}
+  \label{eq:sg_mex}
+  G_{d,s}(\mathbf{x}) = \mex\big\{ G_{d,s}(\mathbf{y}) : \mathbf{y} \in \mathcal{M}_{d,s}(\mathbf{x}) \big\},
+\end{equation}
+where $\mex(A) = \min(\mathbb{Z}_{\ge 0} \setminus A)$, and the set of previous-player winning ($\mathcal{P}$-) positions is $\mathcal{P}_{d,s} = \{\mathbf{x} \in \mathbb{Z}_{\ge 0}^d : G_{d,s}(\mathbf{x}) = 0\}$.
+\end{definition}
+
+When the diagonal option $-r\mathbf{1}_d$ is omitted, $\Gamma_{d,s}$ reduces to the disjunctive sum of $d$ independent $s$-step subtraction piles, whose exact Sprague--Grundy value and $\mathcal{P}$-set are given by classical Sprague--Grundy theory~\cite{bouton1901nim,guy1956gvalues}:
+\begin{equation}
+  \label{eq:nim_baseline}
+  G_{\mathrm{Nim},d,s}(\mathbf{x}) = \bigoplus_{i=1}^d \big(x_i \bmod (s+1)\big),
+  \qquad
+  \mathcal{Q}_{d,s} = \Big\{\mathbf{x} \in \mathbb{Z}_{\ge 0}^d : G_{\mathrm{Nim},d,s}(\mathbf{x}) = 0\Big\},
+\end{equation}
+with $G_{\mathrm{Nim},d,\infty}(\mathbf{x}) = \bigoplus_{i=1}^d x_i$ in the unbounded limit. Throughout, $\oplus$ denotes bitwise exclusive OR, $\operatorname{bit}_v(n) \in \{0,1\}$ denotes the $v$-th binary digit of $n \in \mathbb{Z}_{\ge 0}$ (so $n = \sum_{v \ge 0} \operatorname{bit}_v(n)\,2^v$), $v_2(n)$ is the $2$-adic valuation of $n \ge 1$, and $\odd(n) = n / 2^{v_2(n)}$ is its odd part.
+
+\begin{lemma}[$2$-Adic Carry-Free Parity Obstruction and Unbounded Rigidity]
+\label{lem:unbounded_rigidity}
+Let $r \ge 1$ be an integer with $m = v_2(r) \ge 0$. Then for every $x \in \mathbb{Z}_{\ge 0}$, $\operatorname{bit}_m(x + r) = \operatorname{bit}_m(x) \oplus 1$. Consequently, for any odd $d \ge 3$ and any $\mathbf{x} \in \mathbb{Z}_{\ge 0}^d$ with $\min_i x_i \ge r$,
+\begin{equation}
+  \label{eq:bit_flip}
+  \operatorname{bit}_m\!\left(\bigoplus_{i=1}^d (x_i - r)\right) = \operatorname{bit}_m\!\left(\bigoplus_{i=1}^d x_i\right) \oplus 1.
+\end{equation}
+In particular, in the unbounded game ($s = \infty$), $G_{d,\infty}(\mathbf{x}) = \bigoplus_{i=1}^d x_i$ identically on $\mathbb{Z}_{\ge 0}^d$.
+\end{lemma}
+
+\begin{proof}
+Since $m = v_2(r)$, we have $r \equiv 2^m \pmod{2^{m+1}}$, so the lowest $m$ binary digits of $r$ vanish. Adding $r$ to any non-negative integer $x'$ generates zero carry from bits $0,\dots,m-1$ into bit $m$, whence $\operatorname{bit}_m(x'+r) = \operatorname{bit}_m(x') \oplus 1$. Setting $x'_i = x_i - r \ge 0$ and taking the XOR across an odd number $d$ of coordinates flips bit $m$ an odd number of times, yielding~\eqref{eq:bit_flip}. Thus no unbounded diagonal move can ever preserve the XOR sum. By strong induction on $\|\mathbf{x}\|_1 = \sum_{i=1}^d x_i$, single-heap Nim moves already attain every value in $\{0, \dots, (\bigoplus x_i) - 1\}$ and exclude $\bigoplus x_i$, while diagonal moves also exclude $\bigoplus x_i$ by~\eqref{eq:bit_flip}; hence $G_{d,\infty}(\mathbf{x}) = \bigoplus_{i=1}^d x_i$.
+\end{proof}
+
+Lemma~\ref{lem:unbounded_rigidity} strengthens the $\mathcal{P}$-position characterization of Duch\^ene--Gravier~\cite{duchene2009geometrical} and Li--Wu~\cite{li2021oddwythoff} from $\mathcal{P}_{d,\infty}$ to the entire Sprague--Grundy function $G_{d,\infty}$. It also highlights why finite step bounds $s < \infty$ behave so differently: modular wrap-around modulo $M = s+1$ can defeat the carry-free barrier~\eqref{eq:bit_flip} whenever $M$ is not a power of $2$.
+
+% ============================================================================
+\section{Exact $2$-Adic Classifications and Closed-Form Theorems}
+\label{sec:analytical}
+
+We first record the exact kernel equivalence translating $\mathcal{P}_{d,s} = \mathcal{Q}_{d,s}$ into a finite cyclic condition on $(\mathbb{Z}/M\mathbb{Z})^d$.
+
+\begin{lemma}[Cyclic Collision Criterion for $\mathcal{P}$-Preservation]
+\label{lem:cyclic_criterion}
+Fix $d \ge 3$ odd and $s \ge 1$, and set $M = s + 1$. Then $\mathcal{P}_{d,s} = \mathcal{Q}_{d,s}$ on $\mathbb{Z}_{\ge 0}^d$ if and only if there do \emph{not} exist $\mathbf{a} = (a_1,\dots,a_d) \in \{0,\dots,M-1\}^d$ and $r \in \{1,\dots,M-1\}$ such that
+\begin{equation}
+  \label{eq:cyclic_collision}
+  \bigoplus_{i=1}^d a_i = 0
+  \qquad \text{and} \qquad
+  \bigoplus_{i=1}^d \big((a_i - r) \bmod M\big) = 0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Because $\mathcal{M}_{d,s}(\mathbf{x})$ contains all single-heap moves of $s$-step $d$-pile Nim and $\mathcal{Q}_{d,s}$ is the exact kernel of $s$-step Nim, every $\mathbf{x} \notin \mathcal{Q}_{d,s}$ already has a legal single-heap move into $\mathcal{Q}_{d,s}$ (external domination holds automatically; cf.~\cite{duchene2010preserving}). By the uniqueness of kernels in finite acyclic digraphs, $\mathcal{P}_{d,s} = \mathcal{Q}_{d,s}$ holds if and only if $\mathcal{Q}_{d,s}$ remains internally independent under the adjoined diagonal moves $-r\mathbf{1}_d$ ($1 \le r \le s$). If no solution to~\eqref{eq:cyclic_collision} exists, then for every $\mathbf{x} \in \mathcal{Q}_{d,s}$ and every legal diagonal step $r \le \min(s, \min_i x_i)$, setting $a_i = x_i \bmod M$ gives $(x_i - r) \bmod M = (a_i - r) \bmod M$, so $\mathbf{x} - r\mathbf{1}_d \notin \mathcal{Q}_{d,s}$. Conversely, if $(\mathbf{a}, r)$ satisfies~\eqref{eq:cyclic_collision}, define $x_i = a_i + M \cdot \mathbf{1}_{a_i < r} \in \mathbb{Z}_{\ge 0}$. Then $\min_i x_i \ge r$, $\mathbf{x} \equiv \mathbf{a} \pmod M$ implies $\mathbf{x} \in \mathcal{Q}_{d,s}$, and $\mathbf{x} - r\mathbf{1}_d \in \mathcal{Q}_{d,s}$, violating internal independence.
+\end{proof}
+
+\begin{theorem}[Exact $2$-Adic Classification of $\mathcal{P}$-Position Preservation]
+\label{thm:p_classification}
+Let $d = 2m+1 \ge 3$ be any odd integer and let $s \ge 1$. Write $M = s + 1 = k \cdot 2^j$ with $k = \odd(s+1) \ge 1$ odd and $j = v_2(s+1) \ge 0$. Then
+\begin{equation}
+  \label{eq:thm1}
+  \mathcal{P}_{d,s} = \mathcal{Q}_{d,s} \quad \Longleftrightarrow \quad k \in \{1, 3, 5, 7\}.
+\end{equation}
+Equivalently, $s + 1$ belongs to OEIS \texttt{A029750} ($s \in \texttt{A385396}$).
+\end{theorem}
+
+\begin{proof}
+We divide the argument into three steps: $2$-adic reduction, universal necessity, and parity-support sufficiency.
+
+\emph{Step 1 ($2$-adic reduction $M = k \cdot 2^j \leftrightarrow k$).}
+We claim that~\eqref{eq:cyclic_collision} has a solution modulo $M = k \cdot 2^j$ if and only if it has a solution modulo $k$.
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{Lifting ($k \Rightarrow k \cdot 2^j$):} If $(\mathbf{a}_0, r_0)$ satisfies~\eqref{eq:cyclic_collision} modulo $k$, then scaling $\mathbf{a} = 2^j \mathbf{a}_0 \in \{0,\dots,M-1\}^d$ and $r = 2^j r_0 \in \{1,\dots,M-1\}$ preserves both XOR equations since $(2^j u) \oplus (2^j v) = 2^j(u \oplus v)$ and $(2^j u - 2^j r_0) \bmod (2^j k) = 2^j((u - r_0) \bmod k)$.
+  \item \emph{Descent ($k \cdot 2^j \Rightarrow k$):} Suppose $(\mathbf{a}, r)$ satisfies~\eqref{eq:cyclic_collision} modulo $M = k \cdot 2^j$, and let $t = v_2(r)$. If $t < j$, then $2^{t+1} \mid M$, so reducing modulo $M$ does not alter residues modulo $2^{t+1}$: $((a_i - r) \bmod M) \equiv a_i - r \pmod{2^{t+1}}$ for every $i$. By Lemma~\ref{lem:unbounded_rigidity}, bit $t$ of the XOR flips across the odd number $d$ of coordinates, contradicting $\bigoplus ((a_i - r) \bmod M) = 0$. Therefore $t \ge j$, so $r = 2^j r_0$ with $r_0 \in \{1,\dots,k-1\}$ (which is immediately impossible when $k = 1$). Decompose each coordinate as $a_i = 2^j h_i + \ell_i$ with $h_i \in \{0,\dots,k-1\}$ and $\ell_i \in \{0,\dots,2^j-1\}$. Subtracting $r = 2^j r_0$ modulo $2^j k$ leaves the lower $j$ bits untouched:
+  \[
+    (a_i - 2^j r_0) \bmod (2^j k) = 2^j\big((h_i - r_0) \bmod k\big) + \ell_i.
+  \]
+  Because the bit ranges $\{0,\dots,j-1\}$ and $\{j,\dots\}$ are disjoint, both XOR-zero equations in~\eqref{eq:cyclic_collision} project onto the upper quotients, yielding a collision $(\mathbf{h}, r_0)$ modulo $k$.
+\end{itemize}
+
+\emph{Step 2 (Necessity: every odd $k \ge 9$ has a collision).}
+For any odd $k \ge 9$ and any odd $d \ge 3$, consider
+\[
+  \mathbf{a}_0 = (3, 4, 7, \underbrace{0, \dots, 0}_{d-3}) \in \{0, \dots, k-1\}^d,
+  \qquad r_0 = 6 \in \{1, \dots, k-1\}.
+\]
+Since $k \ge 9$, all entries lie strictly below $k$ and $3 \oplus 4 \oplus 7 = 0$ (with $d-3$ even zeros cancelling). Subtracting $r_0 = 6$ modulo $k$ yields
+\[
+  \mathbf{a}'_0 = (k-3,\; k-2,\; 1,\; \underbrace{k-6, \dots, k-6}_{d-3}).
+\]
+The $d-3$ trailing copies of $k-6$ occur in an even number and cancel in the XOR. Because $k$ is odd, $k - 3$ is even, so $(k-3) \oplus (k-2) = (k-3) \oplus ((k-3)+1) = 1$, and hence
+\[
+  \bigoplus_{i=1}^d a'_{0,i} = (k-3) \oplus (k-2) \oplus 1 = 1 \oplus 1 = 0.
+\]
+By Step~1 and Lemma~\ref{lem:cyclic_criterion}, scaling by $2^j$ gives the explicit $\mathcal{Q}_{d,s}$-breaking move
+\begin{equation}
+  \label{eq:thm1_witness}
+  \big(2^j(k+3),\; 2^j(k+4),\; 7\cdot 2^j,\; \underbrace{M, \dots, M}_{d-3}\big)
+  \xrightarrow{-6\cdot 2^j\,\mathbf{1}_d}
+  \big(2^j(k-3),\; 2^j(k-2),\; 2^j,\; \underbrace{2^j(k-6), \dots, 2^j(k-6)}_{d-3}\big),
+\end{equation}
+proving $\mathcal{P}_{d,s} \neq \mathcal{Q}_{d,s}$ for all odd $k \ge 9$ and all $j \ge 0$.
+
+\emph{Step 3 (Sufficiency for all odd $d \ge 3$: parity-support reduction for $k \in \{1, 3, 5, 7\}$).}
+For any odd $d \ge 3$ and any $\mathbf{a} \in (\mathbb{Z}/k\mathbb{Z})^d$, let $S(\mathbf{a}) \subseteq \{0,\dots,k-1\}$ denote the subset of residues occurring with \emph{odd multiplicity} in $\mathbf{a}$. Because paired duplicate residues cancel in the XOR both before and after shifting by $-r_0 \pmod k$, we have $|S(\mathbf{a})|$ odd, $1 \le |S(\mathbf{a})| \le \min(d, k)$, $\bigoplus_{i=1}^d a_i = \bigoplus_{u \in S(\mathbf{a})} u$, and $S((\mathbf{a} - r_0\mathbf{1}_d)\bmod k) = (S(\mathbf{a}) - r_0) \bmod k$. Since $k \le 7$, every odd-cardinality support $S$ achievable in \emph{any} odd dimension $d \ge 3$ has $|S| \le 7$ and is already realized in $d = 7$ (padding $|S| \in \{1,3,5\}$ with $(7-|S|)/2$ identical pairs $(0,0)$, while any $d > 7$ reduces by cancelling pairs). It remains to inspect the finite list of odd-cardinality XOR-zero subsets of $\{0,\dots,k-1\}$:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item $k = 1$: vacuously no $r_0 \in \{1,\dots,k-1\}$.
+  \item $k = 3$: only $\{0\}$; shifting by $r_0 \in \{1,2\}$ yields $\{2\}$ or $\{1\}$, neither XOR-zero.
+  \item $k = 5$: only $\{0\}$ and $\{1,2,3\}$; since shifts preserve cardinality, $\{1,2,3\}$ translates to $\{0,1,2\}$, $\{4,0,1\}$, $\{3,4,0\}$, and $\{2,3,4\}$, none of which is XOR-zero.
+  \item $k = 7$: exactly $\ValThmOneKSevenOddSupports$ odd-cardinality XOR-zero subsets: $\{0\}$ (size $1$); the four triples $\{1,2,3\}$, $\{1,4,5\}$, $\{2,4,6\}$, and $\{3,5,6\}$ (size $3$), whose cyclic difference multisets modulo $7$ are $\{1,1,5\}$, $\{3,1,3\}$, $\{2,2,3\}$, and $\{2,1,4\}$---pairwise distinct and shift-aperiodic; and the three $5$-subsets $\{0,2,3,4,5\}$, $\{0,1,3,4,6\}$, and $\{0,1,2,5,6\}$ (size $5$), whose complements in $\mathbb{Z}/7\mathbb{Z}$ are the pairs $\{1,6\}$, $\{2,5\}$, and $\{3,4\}$ of pairwise distinct chord lengths $2, 3, 1$ modulo $7$ (while $\{0,\dots,6\}$ has XOR $7 \neq 0$).
+\end{itemize}
+Hence no cyclic shift $r_0 \in \{1,\dots,k-1\}$ maps any odd-cardinality XOR-zero subset to another. (Independently, exhaustive enumeration over all $7$-tuples in $\{0,\dots,k-1\}^7$ confirms $\ValThmOneDSevenCollisions$ collisions.) By Step~1 and Lemma~\ref{lem:cyclic_criterion}, $\mathcal{P}_{d,s} = \mathcal{Q}_{d,s}$ for all odd $d \ge 3$.
+\end{proof}
+
+\begin{remark}[Kummer $2$-adic characterization and OEIS \texttt{A385396}]
+\label{rem:kummer}
+Write $s = k \cdot 2^j - 1$ with $k \ge 1$ odd and $j \ge 0$. In binary, $s$ consists of the binary representation of $k - 1$ (which has $\lfloor\log_2 k\rfloor$ bits above its trailing zero if $k > 1$) followed by $j$ ones. By Kummer's theorem on $2$-adic valuations of binomial coefficients (cf.\ the $2$-adic carry geometry of~\cite{costumero2026deformed}), the maximum number of binary carries when adding $r$ and $s - r$ over $0 \le r \le s$ equals $\max_{0 \le r \le s} v_2\binom{s}{r} = \lfloor\log_2 k\rfloor$, which is strictly less than $3$ if and only if $k \in \{1, 3, 5, 7\}$. Thus Theorem~\ref{thm:p_classification} identifies $\mathcal{P}$-preserving step bounds with OEIS \texttt{A385396} ($\{s : 8 \nmid \binom{s}{r}\ \forall r\}$; verified up to $s = \ValGridKummerMaxS$). Note, however, that the proof of Theorem~\ref{thm:p_classification} is purely bitwise and does not depend on binomial coefficients.
+\end{remark}
+
+We now classify when the \emph{entire} Sprague--Grundy function $G_{d,s}$ remains invariant.
+
+\begin{theorem}[Exact Classification of Full Sprague--Grundy Invariance]
+\label{thm:g_classification}
+Let $d = 2m+1 \ge 3$ be any odd integer and let $s \ge 1$, with $M = s + 1 = k \cdot 2^j$ ($k \ge 1$ odd, $j \ge 0$). Then
+\begin{equation}
+  \label{eq:thm2}
+  G_{d,s}(\mathbf{x}) = G_{\mathrm{Nim},d,s}(\mathbf{x}) \quad \forall \mathbf{x} \in \mathbb{Z}_{\ge 0}^d
+  \qquad \Longleftrightarrow \qquad
+  k = 1 \quad (s = 2^j - 1).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{Sufficiency ($k = 1$, $M = 2^j$).}
+Every legal diagonal step satisfies $1 \le r \le 2^j - 1$, so $m = v_2(r) \le j - 1$. Since reduction modulo $2^j$ preserves binary digits $0, \dots, j-1$ verbatim, Lemma~\ref{lem:unbounded_rigidity} applies directly to the reduced coordinates $x_i \bmod 2^j$: for every $\mathbf{x} \in \mathbb{Z}_{\ge 0}^d$ with $\min_i x_i \ge r$,
+\[
+  \operatorname{bit}_m\big(G_{\mathrm{Nim},d,s}(\mathbf{x} - r\mathbf{1}_d)\big)
+  = \operatorname{bit}_m\big(G_{\mathrm{Nim},d,s}(\mathbf{x})\big) \oplus 1,
+\]
+so $G_{\mathrm{Nim},d,s}(\mathbf{x} - r\mathbf{1}_d) \neq G_{\mathrm{Nim},d,s}(\mathbf{x})$. By strong induction on $\|\mathbf{x}\|_1$, single-heap moves attain $\{0, \dots, G_{\mathrm{Nim},d,s}(\mathbf{x}) - 1\}$ and exclude $G_{\mathrm{Nim},d,s}(\mathbf{x})$, while diagonal moves also exclude $G_{\mathrm{Nim},d,s}(\mathbf{x})$; hence $G_{d,s} \equiv G_{\mathrm{Nim},d,s}$.
+
+\emph{Necessity ($k \ge 3$ odd).}
+Assume for contradiction that $G_{d,s} \equiv G_{\mathrm{Nim},d,s}$ everywhere on $\mathbb{Z}_{\ge 0}^d$. Set $r = 2^{j+1}$. Since $k \ge 3$, we have $s = k \cdot 2^j - 1 \ge 3 \cdot 2^j - 1 \ge 2^{j+1} = r \ge 1$. Consider the lattice position
+\begin{equation}
+  \label{eq:thm2_witness}
+  \mathbf{p} = \big(2^j k,\; 2^j(k+1),\; 2^j(k-1),\; \underbrace{M, \dots, M}_{d-3}\big) \in \mathbb{Z}_{\ge 0}^d,
+\end{equation}
+and its legal diagonal option
+\[
+  \mathbf{q} = \mathbf{p} - r\mathbf{1}_d
+  = \big(2^j(k-2),\; 2^j(k-1),\; 2^j(k-3),\; \underbrace{2^j(k-2), \dots, 2^j(k-2)}_{d-3}\big) \in \mathbb{Z}_{\ge 0}^d.
+\]
+All coordinates of $\mathbf{q}$ are non-negative (as $k \ge 3$) and strictly less than $M = 2^j k$. Reducing $\mathbf{p}$ modulo $M$ gives $(0,\; 2^j,\; 2^j(k-1),\; 0, \dots, 0)$; since $k - 1$ is even, $1 \oplus (k-1) = k$, so
+\[
+  G_{\mathrm{Nim},d,s}(\mathbf{p}) = 2^j\big(1 \oplus (k-1)\big) = k \cdot 2^j = M.
+\]
+In $\mathbf{q}$, the $d-3$ trailing copies of $2^j(k-2)$ occur in an even number and cancel in the XOR; among the first three coordinates, both $k - 3$ and $k - 1$ are even, so $(k-3) \oplus (k-2) = 1$ and $1 \oplus (k-1) = k$, giving
+\[
+  G_{\mathrm{Nim},d,s}(\mathbf{q}) = 2^j\big((k-2) \oplus (k-1) \oplus (k-3)\big) = 2^j\big(1 \oplus (k-1)\big) = k \cdot 2^j = M.
+\]
+Thus $\mathbf{q} \in \mathcal{M}_{d,s}(\mathbf{p})$ would satisfy $G_{d,s}(\mathbf{q}) = G_{d,s}(\mathbf{p})$, contradicting the definition of $\mex$ in~\eqref{eq:sg_mex}.
+\end{proof}
+
+\begin{corollary}[Infinite Family of $\mathcal{P}$-Equivalent, $\mathcal{G}$-Inequivalent Odd-Pile Games]
+\label{cor:trichotomy}
+For every odd $d \ge 3$, the step bounds $s \ge 1$ partition into three exact $2$-adic regimes according to $k = \odd(s+1)$:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item \textbf{Regime I ($k = 1$, Mersenne $s = 2^j - 1$):} Both $\mathcal{P}_{d,s} = \mathcal{Q}_{d,s}$ and $G_{d,s} \equiv G_{\mathrm{Nim},d,s}$ hold identically.
+  \item \textbf{Regime II ($k \in \{3, 5, 7\}$, zero-density infinite family $s = 2, 4, 5, 6, 9, 11, 13, 19, 23, 27, \dots$):} $\Gamma_{d,s}$ has the exact same losing positions as $s$-step $d$-pile Nim ($\mathcal{P}_{d,s} = \mathcal{Q}_{d,s}$), yet $G_{d,s} \not\equiv G_{\mathrm{Nim},d,s}$ (distinguishable in disjunctive sums).
+  \item \textbf{Regime III ($k \ge 9$, asymptotic density $1$, first occurring at $s^* = \ValThmOneFirstCollapseS$):} Both $\mathcal{P}_{d,s} \neq \mathcal{Q}_{d,s}$ and $G_{d,s} \not\equiv G_{\mathrm{Nim},d,s}$.
+\end{itemize}
+\end{corollary}
+
+In Regime II, the simplest non-trivial case $d = 3, s = 2$ admits a complete closed-form solution that clarifies the interplay between $1$D eventual periodicity and joint $3$D translational periodicity.
+
+\begin{theorem}[Exact Closed-Form Sprague--Grundy Field for $d = 3, s = 2$]
+\label{thm:s2_closed_form}
+Let $\mathcal{S}_{012} = \{(i,j,k) \in \mathbb{Z}_{\ge 0}^3 : \{i \bmod 3, j \bmod 3, k \bmod 3\} = \{0,1,2\}\}$. Then for every $(i,j,k) \in \mathbb{Z}_{\ge 0}^3$,
+\begin{equation}
+  \label{eq:thm3}
+  G_{3,2}(i, j, k) =
+  \begin{cases}
+    (i \bmod 3) \oplus (j \bmod 3) \oplus (k \bmod 3) \in \{0, 1, 2\}, & (i,j,k) \notin \mathcal{S}_{012}, \\[4pt]
+    3 + \big(\min(i, j, k) \bmod 3\big) \in \{3, 4, 5\}, & (i,j,k) \in \mathcal{S}_{012}.
+  \end{cases}
+\end{equation}
+Consequently:
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+  \item[\emph{(a)}] \emph{Eventual $1$D periodicity:} For any fixed $(j,k) \in \mathbb{Z}_{\ge 0}^2$, the $1$D sequence $i \mapsto G_{3,2}(i,j,k)$ is strictly periodic of period $3$ for all $i \ge \min(j,k)$.
+  \item[\emph{(b)}] \emph{Global diagonal periodicity vs.\ absence of single-axis periodicity:} $G_{3,2}(i+3,j+3,k+3) = G_{3,2}(i,j,k)$ for all $(i,j,k) \in \mathbb{Z}_{\ge 0}^3$, whereas there exist \emph{no} integers $T \ge 1$ and $m_0 \ge 0$ such that $G_{3,2}(i+T,j,k) = G_{3,2}(i,j,k)$ for all $i,j,k \ge m_0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We prove~\eqref{eq:thm3} by strong induction on $n = i + j + k$. The base $(0,0,0) \notin \mathcal{S}_{012}$ gives $G_{3,2}(0,0,0) = 0$. Fix $(i,j,k) \neq (0,0,0)$ and assume~\eqref{eq:thm3} holds for all strictly smaller layers.
+
+\emph{Case 1: $(i,j,k) \notin \mathcal{S}_{012}$.}
+Here $g = G_{\mathrm{Nim},3,2}(i,j,k) \in \{0,1,2\}$. Any single-heap option landing in $\mathcal{S}_{012}$ has Grundy value $\ge 3 > g$ by the induction hypothesis, which does not affect $\mex \le 2$. Single-heap options landing outside $\mathcal{S}_{012}$ retain their $2$-step Nim values, hence attain $\{0,\dots,g-1\}$ and exclude $g$. Any legal diagonal option $(i-r,j-r,k-r)$ ($r \in \{1,2\}$) also lies outside $\mathcal{S}_{012}$ because shifting modulo $3$ preserves equality of residues: if $(i,j,k)\bmod 3$ has three equal residues $(a,a,a)$, shifting gives $(a-r,a-r,a-r)\bmod 3$ with XOR $(a-r)\bmod 3 \neq a = g$; if it has two equal and one distinct residue $(a,a,b)$, shifting gives $(a-r,a-r,b-r)\bmod 3$ with XOR $(b-r)\bmod 3 \neq b = g$. Thus $g$ is excluded and $G_{3,2}(i,j,k) = g$.
+
+\emph{Case 2: $(i,j,k) \in \mathcal{S}_{012}$.}
+Here $G_{\mathrm{Nim},3,2}(i,j,k) = 0 \oplus 1 \oplus 2 = 3$. Every single-heap move of size $r \in \{1,2\}$ changes one coordinate residue modulo $3$ into one of the other two, so \emph{every} single-heap option lies outside $\mathcal{S}_{012}$; by the induction hypothesis and $2$-step Nim theory, these single-heap options cover $\{0,1,2\}$ exactly. Meanwhile, every legal diagonal option $(i-r,j-r,k-r)$ ($1 \le r \le \min(2, t)$, where $t = \min(i,j,k)$) permutes $\{0,1,2\}$ and thus stays inside $\mathcal{S}_{012}$ with minimum coordinate $t - r$. By induction, the diagonal options contribute $\{3 + ((t-r)\bmod 3) : 1 \le r \le \min(2,t)\}$. Since $\mex\{ (t-r)\bmod 3 : 1 \le r \le \min(2,t) \} = t \bmod 3$, we obtain $G_{3,2}(i,j,k) = 3 + (t \bmod 3)$.
+
+Part~(a) follows immediately because $\min(i,j,k) = \min(j,k)$ is constant for all $i \ge \min(j,k)$, so both branches of~\eqref{eq:thm3} depend only on $i \bmod 3$. For part~(b), adding $(3,3,3)$ preserves all residues modulo $3$ and increases $\min(i,j,k)$ by $3$, leaving~\eqref{eq:thm3} unchanged. Conversely, suppose for contradiction that $G_{3,2}(i+T,j,k) = G_{3,2}(i,j,k)$ for all $i,j,k \ge m_0$. Restricting to $i \ge \min(j,k)$ forces $3 \mid T$ (so $T \ge 3$). Choose any $i \ge m_0$ with $i \equiv 0 \pmod 3$, and set $j = i + 1$ and $k = i + 2$. Then both $(i,j,k)$ and $(i+T,j,k)$ belong to $\mathcal{S}_{012}$, yet $\min(i,j,k) = i \equiv 0 \pmod 3$ gives $G_{3,2}(i,j,k) = 3$, whereas $i + T \ge i + 3 > k > j$ yields $\min(i+T,j,k) = j = i + 1 \equiv 1 \pmod 3$ and $G_{3,2}(i+T,j,k) = 4 \neq 3$, a contradiction.
+\end{proof}
+
+% ============================================================================
+\section{Computational Methodology and Verification}
+\label{sec:methodology}
+
+To audit Theorems~\ref{thm:p_classification}--\ref{thm:s2_closed_form} and execute our bounded exploratory computational protocol (\textbf{Protocol~E1}), we implemented an exact arbitrary-precision integer solver (\texttt{scripts/grundy\_engine.py}) using native Python \texttt{int} bitmasks: for each canonical sorted state $x_1 \le \dots \le x_d$, reachable option values are accumulated into a bitmask \texttt{seen |= 1 << g}, and $\mex$ is evaluated in constant word-level time via \texttt{((~seen) \& (seen + 1)).bit\_length() - 1}. Exploiting $S_d$ permutation symmetry reduces $[0,\ValGridDThreeBoxL]^3$ from $\ValGridDThreeTotalNodes$ states to $\ValGridDThreeCanonicalNodes$ canonical states ($6\times$ reduction), completing all $17$ deep steps $s \in \{1,\dots,16,20\}$ plus the $2 \le s \le \ValGridDThreeCatalogMaxS$ defect catalog and $d=5$ validation in $\ValGridElapsedSec\,\mathrm{s}$ on a single CPU core with zero floating-point or fixed-width integer arithmetic.
+
+Quality assurance comprises four independent layers:
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+  \item \textbf{Dual unit-test suite (\texttt{tests/test\_op10\_invariants.py}):} $13/13$ tests pass under both \texttt{python -m unittest} and \texttt{pytest}, covering $x_d = 0$ boundary reduction, $S_3$ symmetry, Berge kernel stability and domination, Lemma~\ref{lem:unbounded_rigidity}, Theorems~\ref{thm:p_classification}--\ref{thm:s2_closed_form} (including exhaustive $d=7$ verification for $k \in \{1,3,5,7\}$ and algebraic witness checks across $d \in \{3,5,7,9\}$), and OEIS baselines (\texttt{A029750}, \texttt{A385396}, \texttt{A236305}, \texttt{A010872}).
+  \item \textbf{Independent brute-force recalculation (\texttt{audit/t030\_independent\_recalc.py}):} A standalone set-based solver sharing zero code, bitmasks, or symmetry reductions with the main engine reproduces all first defects and Theorem~\ref{thm:s2_closed_form} with $0$ discrepancies.
+  \item \textbf{Live bibliographic verification:} All $25$ references were verified online against CrossRef and DataCite APIs ($25/25$ pass), with the published coordinates of~\cite{dufour2026slowanim} verified directly against the \emph{Integers} Vol.~26 index.
+  \item \textbf{Cryptographic manifest:} All scripts, datasets, figures, and manuscript sources are bound by SHA-256 hashes in \texttt{publication/manifest.json}.
+\end{enumerate}
+
+% ============================================================================
+\section{Exact Computational Results (Protocol E1)}
+\label{sec:experiments}
+
+All numerical observables reported below are computed strictly in exact integer arithmetic under the pre-specified bounded grids of Protocol~E1.
+
+\subsection{Regime Separation and Discrepancy Fractions on $[0, \ValGridDThreeBoxL]^3$}
+
+Figure~\ref{fig:fig1} displays the $(j, k)$ $2$-adic phase diagram of Corollary~\ref{cor:trichotomy} together with the exact discrepancy fractions
+\begin{align*}
+  \rho_G(s; L) &= \frac{|\{\mathbf{x} \in [0,L]^3 : G_{3,s}(\mathbf{x}) \neq G_{\mathrm{Nim},3,s}(\mathbf{x})\}|}{(L+1)^3}, \\
+  \rho_{\mathcal{P}}(s; L) &= \frac{|\{\mathbf{x} \in [0,L]^3 : (G_{3,s}(\mathbf{x})=0) \neq (G_{\mathrm{Nim},3,s}(\mathbf{x})=0)\}|}{(L+1)^3},
+\end{align*}
+evaluated on $[0,\ValGridDThreeBoxL]^3$ ($\ValGridDThreeTotalNodes$ nodes per step), summarized in Table~\ref{tab:d3_deep}.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{fig1_classification_map.pdf}
+  \caption{(a) Exact $2$-adic classification of step bounds $s \le 64$ by $s+1 = k \cdot 2^j$ ($k$ odd, valid for all odd $d \ge 3$): Regime~I ($k=1$, blue circles), Regime~II ($k \in \{3,5,7\}$, orange squares), and Regime~III ($k \ge 9$, vermilion triangles above the collapse line $k \ge 9$, $s^* = \ValThmOneFirstCollapseS$). (b) Exact discrepancy fractions $\rho_G(s; L=\ValGridDThreeBoxL)$ and $\rho_{\mathcal{P}}(s; L=\ValGridDThreeBoxL)$ on $[0,\ValGridDThreeBoxL]^3$, exhibiting re-entrant zeroes of $\rho_G$ at Mersenne steps $s \in \{1,3,7,15\}$ and re-entrant zeroes of $\rho_{\mathcal{P}}$ at $s \in \{1,\dots,7,9,11,13,15\}$.}
+  \label{fig:fig1}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Exact integer summary on $[0, \ValGridDThreeBoxL]^3$ ($\ValGridDThreeTotalNodes$ nodes per step bound $s$) for $d = 3$.}
+\label{tab:d3_deep}
+\small
+\begin{tabular}{ccccccc}
+\toprule
+$s$ & $M = s+1 = k \cdot 2^j$ & Regime & $\rho_G(s; 120)$ & $\rho_{\mathcal{P}}(s; 120)$ & $\max G_{3,s}$ & First $\mathcal{P}$-collapse / status \\
+\midrule
+$1, 3, 7, 15$ & $1 \cdot 2^j$ & I & $0.0000$ & $0.0000$ & $s$ & Preserved ($G \equiv G_{\mathrm{Nim}}$) \\
+$2$ & $3 \cdot 2^0$ & II & $\ValDThreeSTwoRhoG$ & $0.0000$ & $\ValThmThreeSTwoMaxG$ & Preserved ($\mathcal{P} = \mathcal{Q}$) \\
+$4$ & $5 \cdot 2^0$ & II & $\ValDThreeSFourRhoG$ & $0.0000$ & $9$ & Preserved ($\mathcal{P} = \mathcal{Q}$) \\
+$5$ & $3 \cdot 2^1$ & II & $\ValDThreeSFiveRhoG$ & $0.0000$ & $13$ & Preserved ($\mathcal{P} = \mathcal{Q}$) \\
+$6$ & $7 \cdot 2^0$ & II & $\ValDThreeSSixRhoG$ & $0.0000$ & $14$ & Preserved ($\mathcal{P} = \mathcal{Q}$) \\
+$8$ & $9 \cdot 2^0$ & III & $\ValDThreeSEightRhoG$ & $\ValDThreeSEightRhoP$ & $\ValDThreeSEightMaxG$ & Layer $\ValThmOneFirstCollapseLayer$, $(6,7,10)$, $G = \ValThmOneFirstCollapseGVal$ \\
+$9$ & $5 \cdot 2^1$ & II & $\ValDThreeSNineRhoG$ & $0.0000$ & $21$ & Preserved (re-entrant) \\
+$10$ & $11 \cdot 2^0$ & III & $\ValDThreeSTenRhoG$ & $\ValDThreeSTenRhoP$ & $23$ & Layer $29$, $(8,9,12)$, $G = 13$ \\
+$11$ & $3 \cdot 2^2$ & II & $\ValDThreeSElevenRhoG$ & $0.0000$ & $26$ & Preserved (re-entrant) \\
+$12$ & $13 \cdot 2^0$ & III & $\ValDThreeSTwelveRhoG$ & $\ValDThreeSTwelveRhoP$ & $26$ & Layer $35$, $(10,11,14)$, $G = 16$ \\
+$13$ & $7 \cdot 2^1$ & II & $\ValDThreeSThirteenRhoG$ & $0.0000$ & $26$ & Preserved (re-entrant) \\
+$14$ & $15 \cdot 2^0$ & III & $\ValDThreeSFourteenRhoG$ & $\ValDThreeSFourteenRhoP$ & $30$ & Layer $37$, $(9,11,17)$, $G = 17$ \\
+$16$ & $17 \cdot 2^0$ & III & $\ValDThreeSSixteenRhoG$ & $\ValDThreeSSixteenRhoP$ & $35$ & Layer $39$, $(10,11,18)$, $G = 19$ \\
+$20$ & $21 \cdot 2^0$ & III & $\ValDThreeSTwentyRhoG$ & $\ValDThreeSTwentyRhoP$ & $\ValDThreeSTwentyMaxG$ & Layer $51$, $(14,15,22)$, $G = 22$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On $[0, \ValGridDThreeBoxL]^3$, Theorem~\ref{thm:s2_closed_form} matches the recursive $\mex$ table at all $\ValGridDThreeTotalNodes$ lattice sites with exactly $\ValThmThreeSTwoMismatches$ mismatches. Figure~\ref{fig:fig2} visualizes the cone creases $i = \min(j,k)$ on the slice $k = 18$ together with the exact period-$3$ locking of $1$D lines once $i \ge \min(j,k)$.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{fig2_theorem3_s2_geometry.pdf}
+  \caption{Exact geometry of Theorem~\ref{thm:s2_closed_form} ($d = 3, s = 2$). (a) Slice $G_{3,2}(i, j, 18)$ displaying the three chambers $\min=i$, $\min=j$, and $\min=k=18$ separated by dashed cone creases where $\min(i,j,k) \bmod 3$ changes phase. (b) Horizontal $1$D slices $i \mapsto G_{3,2}(i,j,k)$ locking strictly onto period $3$ for $i \ge \min(j,k)$ (vertical dotted markers).}
+  \label{fig:fig2}
+\end{figure}
+
+In $d = 5$ on $[0, \ValGridDFiveBoxL]^5$ ($\ValGridDFiveTotalNodes$ nodes), exact $\mex$ computation confirms $0$ discrepancies for $s \in \{1, 3, 7\}$, and $G$-discrepancies with $0$ $\mathcal{P}$-discrepancies for $s \in \{2, 4, 5, 6\}$ ($\ValDFiveSTwoGMism$, $\ValDFiveSFourGMism$, $\ValDFiveSFiveGMism$, and $\ValDFiveSSixGMism$ mismatched nodes, respectively). Note that for $s \in \{8, 9\}$ on $[0, 7]^5$, every coordinate satisfies $x_i < s+1$, so no modular wrap-around occurs inside the box and the hypercube sits entirely inside the unbounded regime of Lemma~\ref{lem:unbounded_rigidity}.
+
+\subsection{First-Defect Catalog ($2 \le s \le \ValGridDThreeCatalogMaxS$) and Joint Shift Geometry}
+
+Across all $\ValGridDThreeCatalogNonMersenneCount$ non-Mersenne step bounds $2 \le s \le \ValGridDThreeCatalogMaxS$ in $d = 3$ (Figure~\ref{fig:fig3}), the minimal $L^1$ layer $n_{\min}^{\mathcal{G}}(s)$ of the first Grundy discrepancy always lies strictly below the Theorem~\ref{thm:g_classification} witness layer $3(s+1)$. The Sprague--Grundy value attained at the first defect displays non-uniform behavior across $s$: for instance, at $s = 8$ the first defect $(3,4,9)$ yields $G_{3,8} = \ValDThreeSEightFirstGVal$ (versus $7$ in Nim), at $s = 16$ the node $(3,8,17)$ yields $G_{3,16} = \ValDThreeSSixteenFirstGVal$ (versus $11$), and at $s = 20$ the node $(7,8,21)$ yields $G_{3,20} = \ValDThreeSTwentyFirstGVal$ (versus $15$, a non-power-of-two jump).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{fig3_defect_catalog_and_scaling.pdf}
+  \caption{Exact first-defect catalog for all $\ValGridDThreeCatalogNonMersenneCount$ non-Mersenne step bounds $2 \le s \le \ValGridDThreeCatalogMaxS$ ($d = 3$). (a) Minimal $L^1$ layers $n_{\min}^{\mathcal{G}}(s)$ and $n_{\min}^{\mathcal{P}}(s)$ compared against the Theorem~\ref{thm:g_classification} witness bound $3(s+1)$. (b) Actual Sprague--Grundy value $G_{3,s}$ versus baseline $G_{\mathrm{Nim},3,s}$ at the first $G$-defect, highlighting $s = 8$ ($G=\ValDThreeSEightFirstGVal$), $s = 16$ ($G=\ValDThreeSSixteenFirstGVal$), and $s = 20$ ($G=\ValDThreeSTwentyFirstGVal$).}
+  \label{fig:fig3}
+\end{figure}
+
+Finally, Figure~\ref{fig:fig4} contrasts $2$D slices ($k = 30$) of Regime~II ($s = 4, 9$) against Regime~III ($s = 8$) and reports the M4 shift-mismatch diagnostics on $[2s, \ValGridDThreeBoxL]^3$ for $s \in \{2, 4, 5, 6, 8, 9, 11, 13\}$. Across all eight tested steps, the sampled $1$D lines with two fixed piles ($(j,k) = (5,10)$ and $(10,20)$) achieve eventual period $M = s+1$. Under joint $3$D shifts on the finite box $[2s, \ValGridDThreeBoxL]^3$, the diagonal translation $(M,M,M)$ exhibits exact mismatch rate $\ValPeriodSFourDiagRate$ not only for $s = 2$ (Theorem~\ref{thm:s2_closed_form}) but also for $s = 4$ and $s = 5$ ($\ValPeriodSFiveDiagRate$), whereas it breaks strictly starting at $s = 6$ ($\ValPeriodSSixDiagRate$), with positive rates at $s = 8$ ($\ValPeriodSEightDiagRate$), $s = 9$ ($\ValPeriodSNineDiagRate$), $s = 11$ ($0.0310$), and $s = 13$ ($0.2043$). Single-axis shifts $(M,0,0)$ exhibit positive mismatch rates for every non-Mersenne step ($\ValThmThreeSTwoAxialShiftThreeRate$ at $s=2$, $\ValPeriodSFourAxialOneRate$ at $s=4$, $\ValPeriodSSixAxialOneRate$ at $s=6$, $\ValPeriodSEightAxialOneRate$ at $s=8$). Because finite-box transients persist for larger $s$ (for $s \ge 12$, some $1$D lines have not yet stabilized at $i = 80$), all shift-mismatch rates on $[2s, \ValGridDThreeBoxL]^3$ are grid-dependent diagnostics rather than asymptotic bulk limits.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.99\textwidth]{fig4_slices_and_periodicity_regimes.pdf}
+  \caption{Spatial anatomy of perturbations at slice $k = 30$ ($i,j \in [0,60]$): (a) $s=4$ and (c) $s=9$ (Regime~II, $k=5$) show structured $G$-defects with zero $\mathcal{P}$-collapse, whereas (b) $s=8$ (Regime~III, $k=9$) nucleates $\mathcal{P}$-collapse sites (dark vermilion). (d) Joint $3$D shift-mismatch rates on $[2s, \ValGridDThreeBoxL]^3$ under axial shift $(s+1,0,0)$ versus diagonal shift $(s+1,s+1,s+1)$, showing exact diagonal periodicity for $s \in \{2,4,5\}$ and its breakdown for $s \ge 6$.}
+  \label{fig:fig4}
+\end{figure}
+
+\FloatBarrier
+% ============================================================================
+\section{Discussion, Limitations, and Open Problems}
+\label{sec:discussion}
+
+Theorems~\ref{thm:p_classification} and~\ref{thm:g_classification} complete the finite-step picture between Dufour and Heubach's unit-step theorem ($s=1$)~\cite{dufour2026slowanim} and the unbounded odd-dimensional Wythoff theorem ($s=\infty$)~\cite{duchene2009geometrical,li2021oddwythoff}. Even though both endpoints preserve the Nim losing kernel, the intervening finite step bounds $s \ge 2$ exhibit a non-monotonic $2$-adic structure: $\mathcal{P}$-preservation survives only on the zero-density set $s + 1 \in \{1,3,5,7\}\cdot 2^{\mathbb{Z}_{\ge 0}}$, while full Sprague--Grundy invariance survives only on Mersenne step bounds $s = 2^j - 1$.
+
+\subsection*{Scope and Methodological Limitations}
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Parity of $d$:} Our theorems address odd $d \ge 3$. For even $d$, even the unbounded diagonal $(r,\dots,r)$ breaks Nim's $\mathcal{P}$-positions immediately (classic Wythoff at $d=2$), and the $s=1$ endpoint already depends on the minimum heap parity~\cite{dufour2026slowanim}.
+  \item \textbf{Exploratory computations:} The discrepancy densities $\rho_G(s; L)$, $\rho_{\mathcal{P}}(s; L)$, and shift-mismatch diagnostics in Section~\ref{sec:experiments} are exact on the finite grids $[0, \ValGridDThreeBoxL]^3$ and $[0, \ValGridDFiveBoxL]^5$ (Protocol~E1) and do not constitute asymptotic proofs as $L \to \infty$ except where closed analytically by Theorem~\ref{thm:s2_closed_form}.
+  \item \textbf{Priority prudence:} Although our live searches across CrossRef, arXiv, OpenAlex, and OEIS located no prior appearances of Theorems~\ref{thm:p_classification}--\ref{thm:s2_closed_form}, completeness of literature coverage cannot be guaranteed absolutely.
+\end{itemize}
+
+\subsection*{Open Problems}
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Universal $1$D eventual period $s+1$:} For every $s \ge 1$ and every fixed pair $(j,k) \in \mathbb{Z}_{\ge 0}^2$, is the $1$D sequence $i \mapsto G_{3,s}(i,j,k)$ always eventually periodic with minimal period $s+1$ (as proved for $s=2$ in Theorem~\ref{thm:s2_closed_form} and observed on our sampled fixed-pile lines across $s \in \{2,4,5,6,8,9,11,13\}$)?
+  \item \textbf{Closed forms for $s \in \{4, 5\}$:} Since the diagonal translation $(s+1, s+1, s+1)$ exhibits exact mismatch rate $\ValPeriodSFourDiagRate$ on $[2s, \ValGridDThreeBoxL]^3$ for both $s = 4$ and $s = 5$, do $G_{3,4}$ and $G_{3,5}$ admit cone-piecewise closed forms analogous to Theorem~\ref{thm:s2_closed_form}, and why does $(s+1,s+1,s+1)$ periodicity break at $s = 6$?
+  \item \textbf{Generalization of Theorem~\ref{thm:s2_closed_form} to odd $d \ge 5$:} Does $G_{d,2}(\mathbf{x})$ admit an analogous closed form depending on $\min_i x_i \bmod 3$ for all odd $d \ge 5$?
+  \item \textbf{Asymptotic $\mathcal{P}$-collapse density in Regime~III:} For $k \ge 9$, does $\lim_{L \to \infty} \rho_{\mathcal{P}}(s; L)$ exist, and how does it scale with $k$?
+\end{enumerate}
+
+\FloatBarrier
+\section*{Data and Code Availability}
+All exact arithmetic scripts, dual \texttt{unittest}/\texttt{pytest} verification suites, CSV/JSON datasets, SHA-256 manifests, and LaTeX source files are openly archived at \url{https://github.com/jlcostumero/Octet-Wythoff-Games} under CC-BY-4.0 / MIT.
+
+\section*{Declarations}
+\noindent\textbf{Funding and Conflicts of Interest.} Independent self-funded research with no external funding or competing financial interests. This work is released as an open-access publication under CC-BY-4.0. \\
+\noindent\textbf{Use of AI Tools and Verification.} Large language model assistants were used during literature screening, code generation, adversarial proof-checking, and manuscript drafting under the sole direction and responsibility of the author. All mathematical theorems were verified step by step, all numerical tables were computed in exact integer arithmetic, cross-checked by an independent brute-force solver, and injected programmatically from \texttt{summary\_metrics.json}, and all bibliographic entries were verified live against CrossRef, DataCite, and OEIS.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

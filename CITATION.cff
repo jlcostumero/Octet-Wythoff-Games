@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "Exact 2-Adic P-Position Preservation and Sprague-Grundy Perturbations in Step-Bounded Odd-Pile Diagonal Nim"
+message: "If you use this manuscript, exact integer datasets, or verification code, please cite this work."
+type: software
+authors:
+  - family-names: "Costumero Burgos"
+    given-names: "José Luis"
+    orcid: "https://orcid.org/0009-0009-6913-6954"
+version: "1.0.0"
+date-released: "2026-12-26"
+license: "CC-BY-4.0"
+repository-code: "https://github.com/jlcostumero/Octet-Wythoff-Games"
+keywords:
+  - combinatorial game theory
+  - Sprague-Grundy function
+  - step-bounded subtraction Nim
+  - odd-pile Wythoff games
+  - 2-adic classification
+  - OEIS A029750
+  - OEIS A385396

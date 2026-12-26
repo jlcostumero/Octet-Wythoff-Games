@@ -1,0 +1,598 @@
+{
+  "study_id": "OP-2026-10",
+  "phase": "T-015_pilot",
+  "elapsed_seconds": 0.66,
+  "parity_sufficiency_d7": {
+    "1": {
+      "odd_xor0_support_count": 1,
+      "parity_collisions": 0,
+      "d7_tuple_collisions": 0
+    },
+    "3": {
+      "odd_xor0_support_count": 1,
+      "parity_collisions": 0,
+      "d7_tuple_collisions": 0
+    },
+    "5": {
+      "odd_xor0_support_count": 2,
+      "parity_collisions": 0,
+      "d7_tuple_collisions": 0
+    },
+    "7": {
+      "odd_xor0_support_count": 8,
+      "parity_collisions": 0,
+      "d7_tuple_collisions": 0
+    }
+  },
+  "lemma0_unbounded_d3_L32_mismatches": 0,
+  "theorem3_d3_s2_L40_mismatches": 0,
+  "d3_L40_results": [
+    {
+      "s": 1,
+      "M": 2,
+      "odd_part_k": 1,
+      "v2_j": 1,
+      "p_preserved_theory": true,
+      "g_preserved_theory": true,
+      "total_nodes": 68921,
+      "g_mismatch_count": 0,
+      "p_mismatch_count": 0,
+      "rho_G": 0.0,
+      "rho_P": 0.0,
+      "max_g": 1,
+      "first_g_defect": null,
+      "first_p_defect": null
+    },
+    {
+      "s": 2,
+      "M": 3,
+      "odd_part_k": 3,
+      "v2_j": 0,
+      "p_preserved_theory": true,
+      "g_preserved_theory": false,
+      "total_nodes": 68921,
+      "g_mismatch_count": 9828,
+      "p_mismatch_count": 0,
+      "rho_G": 0.142598,
+      "rho_P": 0.0,
+      "max_g": 5,
+      "first_g_defect": [
+        6,
+        [
+          1,
+          2,
+          3
+        ],
+        4,
+        3
+      ],
+      "first_p_defect": null
+    },
+    {
+      "s": 3,
+      "M": 4,
+      "odd_part_k": 1,
+      "v2_j": 2,
+      "p_preserved_theory": true,
+      "g_preserved_theory": true,
+      "total_nodes": 68921,
+      "g_mismatch_count": 0,
+      "p_mismatch_count": 0,
+      "rho_G": 0.0,
+      "rho_P": 0.0,
+      "max_g": 3,
+      "first_g_defect": null,
+      "first_p_defect": null
+    },
+    {
+      "s": 4,
+      "M": 5,
+      "odd_part_k": 5,
+      "v2_j": 0,
+      "p_preserved_theory": true,
+      "g_preserved_theory": false,
+      "total_nodes": 68921,
+      "g_mismatch_count": 5928,
+      "p_mismatch_count": 0,
+      "rho_G": 0.086012,
+      "rho_P": 0.0,
+      "max_g": 9,
+      "first_g_defect": [
+        11,
+        [
+          2,
+          4,
+          5
+        ],
+        8,
+        6
+      ],
+      "first_p_defect": null
+    },
+    {
+      "s": 5,
+      "M": 6,
+      "odd_part_k": 3,
+      "v2_j": 1,
+      "p_preserved_theory": true,
+      "g_preserved_theory": false,
+      "total_nodes": 68921,
+      "g_mismatch_count": 9276,
+      "p_mismatch_count": 0,
+      "rho_G": 0.134589,
+      "rho_P": 0.0,
+      "max_g": 13,
+      "first_g_defect": [
+        12,
+        [
+          2,
+          4,
+          6
+        ],
+        8,
+        6
+      ],
+      "first_p_defect": null
+    },
+    {
+      "s": 6,
+      "M": 7,
+      "odd_part_k": 7,
+      "v2_j": 0,
+      "p_preserved_theory": true,
+      "g_preserved_theory": false,
+      "total_nodes": 68921,
+      "g_mismatch_count": 15300,
+      "p_mismatch_count": 0,
+      "rho_G": 0.221993,
+      "rho_P": 0.0,
+      "max_g": 14,
+      "first_g_defect": [
+        12,
+        [
+          1,
+          4,
+          7
+        ],
+        8,
+        5
+      ],
+      "first_p_defect": null
+    },
+    {
+      "s": 7,
+      "M": 8,
+      "odd_part_k": 1,
+      "v2_j": 3,
+      "p_preserved_theory": true,
+      "g_preserved_theory": true,
+      "total_nodes": 68921,
+      "g_mismatch_count": 0,
+      "p_mismatch_count": 0,
+      "rho_G": 0.0,
+      "rho_P": 0.0,
+      "max_g": 7,
+      "first_g_defect": null,
+      "first_p_defect": null
+    },
+    {
+      "s": 8,
+      "M": 9,
+      "odd_part_k": 9,
+      "v2_j": 0,
+      "p_preserved_theory": false,
+      "g_preserved_theory": false,
+      "total_nodes": 68921,
+      "g_mismatch_count": 11832,
+      "p_mismatch_count": 1536,
+      "rho_G": 0.171675,
+      "rho_P": 0.022286,
+      "max_g": 20,
+      "first_g_defect": [
+        16,
+        [
+          3,
+          4,
+          9
+        ],
+        8,
+        7
+      ],
+      "first_p_defect": [
+        23,
+        [
+          6,
+          7,
+          10
+        ],
+        10,
+        0
+      ]
+    },
+    {
+      "s": 9,
+      "M": 10,
+      "odd_part_k": 5,
+      "v2_j": 1,
+      "p_preserved_theory": true,
+      "g_preserved_theory": false,
+      "total_nodes": 68921,
+      "g_mismatch_count": 7542,
+      "p_mismatch_count": 0,
+      "rho_G": 0.10943,
+      "rho_P": 0.0,
+      "max_g": 21,
+      "first_g_defect": [
+        22,
+        [
+          4,
+          8,
+          10
+        ],
+        16,
+        12
+      ],
+      "first_p_defect": null
+    },
+    {
+      "s": 10,
+      "M": 11,
+      "odd_part_k": 11,
+      "v2_j": 0,
+      "p_preserved_theory": false,
+      "g_preserved_theory": false,
+      "total_nodes": 68921,
+      "g_mismatch_count": 12150,
+      "p_mismatch_count": 1008,
+      "rho_G": 0.176289,
+      "rho_P": 0.014625,
+      "max_g": 23,
+      "first_g_defect": [
+        23,
+        [
+          4,
+          8,
+          11
+        ],
+        16,
+        12
+      ],
+      "first_p_defect": [
+        29,
+        [
+          8,
+          9,
+          12
+        ],
+        13,
+        0
+      ]
+    },
+    {
+      "s": 11,
+      "M": 12,
+      "odd_part_k": 3,
+      "v2_j": 2,
+      "p_preserved_theory": true,
+      "g_preserved_theory": false,
+      "total_nodes": 68921,
+      "g_mismatch_count": 9282,
+      "p_mismatch_count": 0,
+      "rho_G": 0.134676,
+      "rho_P": 0.0,
+      "max_g": 25,
+      "first_g_defect": [
+        24,
+        [
+          4,
+          8,
+          12
+        ],
+        16,
+        12
+      ],
+      "first_p_defect": null
+    },
+    {
+      "s": 12,
+      "M": 13,
+      "odd_part_k": 13,
+      "v2_j": 0,
+      "p_preserved_theory": false,
+      "g_preserved_theory": false,
+      "total_nodes": 68921,
+      "g_mismatch_count": 17670,
+      "p_mismatch_count": 666,
+      "rho_G": 0.25638,
+      "rho_P": 0.009663,
+      "max_g": 26,
+      "first_g_defect": [
+        23,
+        [
+          2,
+          8,
+          13
+        ],
+        16,
+        10
+      ],
+      "first_p_defect": [
+        35,
+        [
+          10,
+          11,
+          14
+        ],
+        16,
+        0
+      ]
+    },
+    {
+      "s": 13,
+      "M": 14,
+      "odd_part_k": 7,
+      "v2_j": 1,
+      "p_preserved_theory": true,
+      "g_preserved_theory": false,
+      "total_nodes": 68921,
+      "g_mismatch_count": 15018,
+      "p_mismatch_count": 0,
+      "rho_G": 0.217902,
+      "rho_P": 0.0,
+      "max_g": 26,
+      "first_g_defect": [
+        24,
+        [
+          2,
+          8,
+          14
+        ],
+        16,
+        10
+      ],
+      "first_p_defect": null
+    },
+    {
+      "s": 14,
+      "M": 15,
+      "odd_part_k": 15,
+      "v2_j": 0,
+      "p_preserved_theory": false,
+      "g_preserved_theory": false,
+      "total_nodes": 68921,
+      "g_mismatch_count": 14934,
+      "p_mismatch_count": 630,
+      "rho_G": 0.216683,
+      "rho_P": 0.009141,
+      "max_g": 29,
+      "first_g_defect": [
+        24,
+        [
+          1,
+          8,
+          15
+        ],
+        16,
+        9
+      ],
+      "first_p_defect": [
+        37,
+        [
+          9,
+          11,
+          17
+        ],
+        17,
+        0
+      ]
+    },
+    {
+      "s": 15,
+      "M": 16,
+      "odd_part_k": 1,
+      "v2_j": 4,
+      "p_preserved_theory": true,
+      "g_preserved_theory": true,
+      "total_nodes": 68921,
+      "g_mismatch_count": 0,
+      "p_mismatch_count": 0,
+      "rho_G": 0.0,
+      "rho_P": 0.0,
+      "max_g": 15,
+      "first_g_defect": null,
+      "first_p_defect": null
+    },
+    {
+      "s": 16,
+      "M": 17,
+      "odd_part_k": 17,
+      "v2_j": 0,
+      "p_preserved_theory": false,
+      "g_preserved_theory": false,
+      "total_nodes": 68921,
+      "g_mismatch_count": 12966,
+      "p_mismatch_count": 690,
+      "rho_G": 0.188128,
+      "rho_P": 0.010011,
+      "max_g": 34,
+      "first_g_defect": [
+        28,
+        [
+          3,
+          8,
+          17
+        ],
+        16,
+        11
+      ],
+      "first_p_defect": [
+        39,
+        [
+          10,
+          11,
+          18
+        ],
+        19,
+        0
+      ]
+    },
+    {
+      "s": 20,
+      "M": 21,
+      "odd_part_k": 21,
+      "v2_j": 0,
+      "p_preserved_theory": false,
+      "g_preserved_theory": false,
+      "total_nodes": 68921,
+      "g_mismatch_count": 10392,
+      "p_mismatch_count": 480,
+      "rho_G": 0.150781,
+      "rho_P": 0.006964,
+      "max_g": 44,
+      "first_g_defect": [
+        36,
+        [
+          7,
+          8,
+          21
+        ],
+        18,
+        15
+      ],
+      "first_p_defect": [
+        51,
+        [
+          14,
+          15,
+          22
+        ],
+        22,
+        0
+      ]
+    }
+  ],
+  "d5_L5_results": [
+    {
+      "s": 1,
+      "odd_part_k": 1,
+      "total_nodes": 7776,
+      "canonical_nodes": 252,
+      "g_mismatch_count": 0,
+      "p_mismatch_count": 0,
+      "max_g": 1,
+      "first_g_defect": null,
+      "first_p_defect": null
+    },
+    {
+      "s": 2,
+      "odd_part_k": 3,
+      "total_nodes": 7776,
+      "canonical_nodes": 252,
+      "g_mismatch_count": 660,
+      "p_mismatch_count": 0,
+      "max_g": 5,
+      "first_g_defect": [
+        8,
+        [
+          1,
+          1,
+          1,
+          2,
+          3
+        ],
+        4,
+        3
+      ],
+      "first_p_defect": null
+    },
+    {
+      "s": 3,
+      "odd_part_k": 1,
+      "total_nodes": 7776,
+      "canonical_nodes": 252,
+      "g_mismatch_count": 0,
+      "p_mismatch_count": 0,
+      "max_g": 3,
+      "first_g_defect": null,
+      "first_p_defect": null
+    },
+    {
+      "s": 4,
+      "odd_part_k": 5,
+      "total_nodes": 7776,
+      "canonical_nodes": 252,
+      "g_mismatch_count": 300,
+      "p_mismatch_count": 0,
+      "max_g": 9,
+      "first_g_defect": [
+        13,
+        [
+          1,
+          1,
+          2,
+          4,
+          5
+        ],
+        8,
+        6
+      ],
+      "first_p_defect": null
+    },
+    {
+      "s": 8,
+      "odd_part_k": 9,
+      "total_nodes": 7776,
+      "canonical_nodes": 252,
+      "g_mismatch_count": 0,
+      "p_mismatch_count": 0,
+      "max_g": 7,
+      "first_g_defect": null,
+      "first_p_defect": null
+    }
+  ],
+  "d7_L3_results": [
+    {
+      "s": 1,
+      "odd_part_k": 1,
+      "total_nodes": 16384,
+      "canonical_nodes": 120,
+      "g_mismatch_count": 0,
+      "p_mismatch_count": 0,
+      "max_g": 1,
+      "first_g_defect": null
+    },
+    {
+      "s": 2,
+      "odd_part_k": 3,
+      "total_nodes": 16384,
+      "canonical_nodes": 120,
+      "g_mismatch_count": 546,
+      "p_mismatch_count": 0,
+      "max_g": 4,
+      "first_g_defect": [
+        10,
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          3
+        ],
+        4,
+        3
+      ]
+    },
+    {
+      "s": 3,
+      "odd_part_k": 1,
+      "total_nodes": 16384,
+      "canonical_nodes": 120,
+      "g_mismatch_count": 0,
+      "p_mismatch_count": 0,
+      "max_g": 3,
+      "first_g_defect": null
+    }
+  ]
+}

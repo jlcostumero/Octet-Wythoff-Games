@@ -1,0 +1,368 @@
+study_id: OP-2026-10
+verified_via: CrossRef and DataCite APIs via VPN 127.0.0.1:8888
+references:
+- key: costumero2026deformed
+  pillar: cluster_parent
+  type: misc
+  doi: 10.5281/zenodo.25465861
+  authors:
+  - Jose Luis Costumero Burgos
+  title: Critical Phase Transition, Franel Asymptotics, and Exact Lucas Modular Fractals
+    of a Deformed 3D Pascal Pyramid
+  journal: Zenodo
+  volume: ''
+  pages: ''
+  year: 2026
+  relevance: Parent study OP-2026-01 defining the directed 3D Octet Truss lattice
+    and 2-adic carry geometry.
+- key: bouton1901nim
+  pillar: classical_nim
+  type: article
+  doi: 10.2307/1967631
+  authors:
+  - Charles L. Bouton
+  title: Nim, A Game with a Complete Mathematical Theory
+  journal: The Annals of Mathematics
+  volume: '3'
+  pages: '35'
+  year: 1901
+  relevance: Foundational binary XOR characterization of P-positions and winning strategy
+    in multi-pile Nim.
+- key: moore1910nimk
+  pillar: moore_and_slow_nim
+  type: article
+  doi: 10.2307/1967321
+  authors:
+  - E. H. Moore
+  title: A Generalization of the Game Called Nim
+  journal: The Annals of Mathematics
+  volume: '11'
+  pages: '93'
+  year: 1910
+  relevance: Introduces Moore's Nim_k (removing arbitrary tokens from up to k piles)
+    and base-(k+1) digit-sum P-positions.
+- key: guy1956gvalues
+  pillar: subtraction_periodicity
+  type: article
+  doi: 10.1017/s0305004100031509
+  authors:
+  - Richard K. Guy
+  - Cedric A. B. Smith
+  title: The G -values of various games
+  title_override: The <i>G</i> -values of various games
+  journal: Mathematical Proceedings of the Cambridge Philosophical Society
+  volume: '52'
+  pages: 514-526
+  year: 1956
+  relevance: Foundational theory of finite 1D subtraction games, eventual periodicity
+    of Grundy sequences, and octal games.
+- key: golomb1966takeaway
+  pillar: invariant_multidim_subtraction
+  type: article
+  doi: 10.1016/s0021-9800(66)80016-9
+  authors:
+  - Solomon W. Golomb
+  title: A mathematical investigation of games of “take-away”
+  journal: Journal of Combinatorial Theory
+  volume: '1'
+  pages: 443-458
+  year: 1966
+  relevance: Introduces multidimensional take-away / vector subtraction games on non-negative
+    integer lattices.
+- key: jenkyns1980nimk
+  pillar: moore_and_slow_nim
+  type: article
+  doi: 10.1007/bf01784796
+  authors:
+  - T. A. Jenkyns
+  - J. P. Mayberry
+  title: The skeleton of an impartial game and the Nim-function of Moore's Nim_k
+  title_override: The skeletion of an impartial game and the Nim-function of Moore's
+    Nimk
+  journal: International Journal of Game Theory
+  volume: '9'
+  pages: 51-63
+  year: 1980
+  relevance: Analyzes the Sprague-Grundy function of Moore's Nim_k beyond P-positions.
+- key: fraenkel1982wythoff
+  pillar: multiheap_wythoff
+  type: article
+  doi: 10.1080/00029890.1982.11995454
+  authors:
+  - Aviezri S. Fraenkel
+  title: How to Beat Your Wythoff Games' Opponent on Three Fronts
+  journal: The American Mathematical Monthly
+  volume: '89'
+  pages: 353-361
+  year: 1982
+  relevance: Parameterized a-Wythoff Nim and complementary Beatty sequence characterizations.
+- key: blass1990sprague
+  pillar: multiheap_wythoff
+  type: article
+  doi: 10.1016/0304-3975(90)90098-3
+  authors:
+  - Uri Blass
+  - Aviezri S. Fraenkel
+  title: The Sprague-Grundy function for Wythoff's game
+  journal: Theoretical Computer Science
+  volume: '75'
+  pages: 311-333
+  year: 1990
+  relevance: Demonstrates complex/non-trivial behavior of higher Sprague-Grundy values
+    even when P-positions have simple structure.
+- key: fraenkel1998heap
+  pillar: multiheap_wythoff
+  type: article
+  doi: 10.1007/bf01608532
+  authors:
+  - Aviezri S. Fraenkel
+  title: Heap games, numeration systems and sequences
+  journal: Annals of Combinatorics
+  volume: '2'
+  pages: 197-210
+  year: 1998
+  relevance: Formulates N-heap Wythoff games and numeration-system conjectures for
+    >=3 heaps.
+- key: fraenkel2001newheap
+  pillar: multiheap_wythoff
+  type: article
+  doi: 10.1016/s0304-3975(00)00073-6
+  authors:
+  - Aviezri S. Fraenkel
+  - Dmitri Zusman
+  title: A new heap game
+  journal: Theoretical Computer Science
+  volume: '252'
+  pages: 5-12
+  year: 2001
+  relevance: Analyzes k-heap game allowing arbitrary removal from <=k-1 heaps or equal
+    removal from all k heaps.
+- key: sun2004fraenkel
+  pillar: multiheap_wythoff
+  type: article
+  doi: 10.1007/s00026-004-0217-3
+  authors:
+  - Xinyu Sun
+  - Doron Zeilberger
+  title: On Fraenkel’s N-Heap Wythoff’s Conjectures
+  journal: Annals of Combinatorics
+  volume: '8'
+  pages: 225-238
+  year: 2004
+  relevance: Proves special cases of Fraenkel's N-heap Wythoff conjectures.
+- key: duchene2009geometrical
+  pillar: multiheap_wythoff
+  type: article
+  doi: 10.1016/j.disc.2007.12.089
+  authors:
+  - Eric Duchêne
+  - Sylvain Gravier
+  title: Geometrical extensions of Wythoff’s game
+  journal: Discrete Mathematics
+  volume: '309'
+  pages: 3595-3608
+  year: 2009
+  relevance: Studies geometrical and multidimensional extensions of Wythoff's game
+    including symmetric main-diagonal moves.
+- key: duchene2010preserving
+  pillar: p_preservation
+  type: article
+  doi: 10.1016/j.jcta.2009.07.010
+  authors:
+  - Eric Duchêne
+  - Aviezri S. Fraenkel
+  - Richard J. Nowakowski
+  - Michel Rigo
+  title: Extensions and restrictions of Wythoff's game preserving its P positions
+  title_override: Extensions and restrictions of Wythoff's game preserving its <mml:math
+    xmlns:mml="http://www.w3.org/1998/Math/MathML" altimg="si1.gif" overflow="scroll">
+    <mml:mi mathvariant="script">P</mml:mi> </mml:math> positions
+  journal: Journal of Combinatorial Theory, Series A
+  volume: '117'
+  pages: 545-567
+  year: 2010
+  relevance: Establishes general kernel criteria for extensions and restrictions of
+    impartial games preserving P-positions.
+- key: duchene2010invariant
+  pillar: invariant_multidim_subtraction
+  type: article
+  doi: 10.1016/j.tcs.2010.05.007
+  authors:
+  - Eric Duchêne
+  - Michel Rigo
+  title: Invariant games
+  journal: Theoretical Computer Science
+  volume: '411'
+  pages: 3169-3180
+  year: 2010
+  relevance: Formalizes invariant subtraction games (position-independent finite or
+    infinite vector move sets on Z_{>=0}^d).
+- key: larsson2011invariant
+  pillar: invariant_multidim_subtraction
+  type: article
+  doi: 10.1016/j.tcs.2010.11.015
+  authors:
+  - Urban Larsson
+  - Peter Hegarty
+  - Aviezri S. Fraenkel
+  title: Invariant and dual subtraction games resolving the Duchêne–Rigo conjecture
+  journal: Theoretical Computer Science
+  volume: '412'
+  pages: 729-735
+  year: 2011
+  relevance: Resolves the Duchene-Rigo conjecture for invariant and dual multidimensional
+    subtraction games.
+- key: liu2011restricted
+  pillar: bounded_wythoff
+  type: article
+  doi: 10.37236/694
+  authors:
+  - Wen An Liu
+  - Haifeng Li
+  - Bei Li
+  title: A Restricted Version of Wythoff's Game
+  journal: The Electronic Journal of Combinatorics
+  volume: '18'
+  pages: ''
+  year: 2011
+  relevance: Solves 2-pile Wythoff where single-heap moves are step-bounded (<=R)
+    while diagonal moves remain unbounded.
+- key: larsson2012star
+  pillar: invariant_multidim_subtraction
+  type: article
+  doi: 10.1016/j.tcs.2011.11.021
+  authors:
+  - Urban Larsson
+  title: The ⋆ -operator and invariant subtraction games
+  title_override: The <mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" altimg="si1.gif"
+    display="inline" overflow="scroll"> <mml:mo>⋆</mml:mo> </mml:math> -operator and
+    invariant subtraction games
+  journal: Theoretical Computer Science
+  volume: '422'
+  pages: 52-58
+  year: 2012
+  relevance: Introduces the star-operator on invariant vector subtraction games.
+- key: ho2012preserving
+  pillar: p_preservation
+  type: article
+  doi: 10.1016/j.jcta.2012.03.010
+  authors:
+  - Nhan Bao Ho
+  title: Two variants of Wythoffʼs game preserving its P -positions
+  title_override: Two variants of Wythoffʼs game preserving its<mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML"
+    altimg="si1.gif" overflow="scroll"><mml:mi mathvariant="script">P</mml:mi></mml:math>-positions
+  journal: Journal of Combinatorial Theory, Series A
+  volume: '119'
+  pages: 1302-1314
+  year: 2012
+  relevance: Proves P-position preservation for restricted/extended Wythoff variants
+    while tracking shifts in G-values.
+- key: gurvich2012further
+  pillar: p_preservation
+  type: article
+  doi: 10.1016/j.dam.2012.01.009
+  authors:
+  - Vladimir Gurvich
+  title: Further generalizations of the Wythoff game and the minimum excludant
+  journal: Discrete Applied Mathematics
+  volume: '160'
+  pages: 941-947
+  year: 2012
+  relevance: Generalizes Wythoff game mex constructions and outcome-equivalence classes.
+- key: boros2018exactknim
+  pillar: moore_and_slow_nim
+  type: article
+  doi: 10.1016/j.dam.2017.08.007
+  authors:
+  - Endre Boros
+  - Vladimir Gurvich
+  - Nhan Bao Ho
+  - Kazuhisa Makino
+  - Peter Mursic
+  title: On the Sprague--Grundy function of Exact k-Nim
+  title_override: On the Sprague–Grundyfunction of Exact <mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML"
+    id="mml15" display="inline" overflow="scroll" altimg="si15.gif"><mml:mi>k</mml:mi></mml:math>-Nim
+  journal: Discrete Applied Mathematics
+  volume: '239'
+  pages: 1-14
+  year: 2018
+  relevance: Studies Sprague-Grundy functions of Exact k-Nim.
+- key: boros2020propernim
+  pillar: moore_and_slow_nim
+  type: article
+  doi: 10.1007/s00182-020-00707-3
+  authors:
+  - Endre Boros
+  - Vladimir Gurvich
+  - Nhan Bao Ho
+  - Kazuhisa Makino
+  title: On the Sprague–Grundy function of extensions of proper Nim
+  journal: International Journal of Game Theory
+  volume: '50'
+  pages: 635-654
+  year: 2021
+  relevance: Analyzes Sprague-Grundy functions for multi-pile extensions of proper
+    Nim.
+- key: li2021oddwythoff
+  pillar: multiheap_wythoff
+  type: article
+  doi: 10.1142/s0218348x21500614
+  authors:
+  - Yanxi Li
+  - Wen Wu
+  title: Self-similarity of $\mathcal{P}$-positions of $(2n+1)$-dimensional Wythoff's
+    game
+  title_override: SELF-SIMILARITY OF 𝒫-POSITIONS OF (2n + 1)-DIMENSIONAL WYTHOFF’S
+    GAME
+  journal: Fractals
+  volume: '29'
+  pages: '2150061'
+  year: 2021
+  relevance: 'Proves the unbounded (s=infinity) endpoint for odd d=2n+1 piles: P-positions
+    equal Bouton''s Nim zeroes x_1 xor ... xor x_d = 0.'
+- key: gurvich2021hardness
+  pillar: invariant_multidim_subtraction
+  type: article
+  doi: 10.3390/a14030071
+  authors:
+  - Vladimir Gurvich
+  - Mikhail Vyalyi
+  title: On Computational Hardness of Multidimensional Subtraction Games
+  journal: Algorithms
+  volume: '14'
+  pages: '71'
+  year: 2021
+  relevance: Proves computational hardness and cellular-automaton defect propagation
+    in finite multidimensional subtraction games.
+- key: miyadera2017ryuo
+  pillar: bounded_wythoff
+  type: misc
+  doi: 10.48550/arxiv.1711.01411
+  authors:
+  - Ryohei Miyadera
+  - Yuki Tokuni
+  - Yushi Nakaya
+  - Masanori Fukui
+  - Tomoaki Abuku
+  - Koki Suetsugu
+  title: 'Ryuo Nim: A Variant of the classical game of Wythoff Nim'
+  journal: arXiv
+  volume: ''
+  pages: ''
+  year: 2017
+  relevance: Studies 2D Ryuo Nim with restricted side/L1-diagonal moves and unbounded-Nim
+    3D Ryuo with unit 2- and 3-pile moves.
+- key: dufour2026slowanim
+  pillar: moore_and_slow_nim
+  type: article
+  doi: 10.48550/arxiv.2404.06608
+  authors:
+  - Matthieu Dufour
+  - Silvia Heubach
+  title: On the $\mathcal{P}$-Positions of Some Infinite Families of Slow $A$-Nim
+  journal: Integers
+  volume: '26'
+  pages: G3
+  year: 2026
+  relevance: 'Published in Integers 26 (2026), #G3: introduces Slow A-Nim (unit removal
+    s=1) and proves the s=1 endpoint A={1,d} for odd d (Theorem 2(1): even total sum).'

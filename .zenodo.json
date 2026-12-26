@@ -1,0 +1,32 @@
+{
+  "title": "Exact 2-Adic P-Position Preservation and Sprague-Grundy Perturbations in Step-Bounded Odd-Pile Diagonal Nim",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-26",
+  "description": "Complete mathematical manuscript, exact arbitrary-precision integer Sprague-Grundy engines, dual unittest/pytest verification suites, OEIS/CrossRef registries, vector figures, and SHA-256 manifest for OP-2026-10 (Step-Bounded Odd-Pile Diagonal Nim). Proves exact 2-adic classifications of P-position preservation (odd(s+1) in {1,3,5,7}, OEIS A029750/A385396) and full Sprague-Grundy invariance (odd(s+1)=1, Mersenne steps) for all odd d >= 3, plus a global closed form for d=3, s=2.",
+  "creators": [
+    {
+      "name": "Costumero Burgos, José Luis",
+      "affiliation": "Independent Researcher, Madrid, Spain",
+      "orcid": "0009-0009-6913-6954"
+    }
+  ],
+  "keywords": [
+    "combinatorial game theory",
+    "Sprague-Grundy function",
+    "step-bounded diagonal Nim",
+    "odd-pile Wythoff games",
+    "2-adic classification",
+    "OEIS A029750",
+    "OEIS A385396"
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25465861",
+      "relation": "isDerivedFrom",
+      "resource_type": "publication-preprint"
+    }
+  ]
+}

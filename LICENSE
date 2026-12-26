@@ -1,0 +1,35 @@
+Multi-License Notice — Octet-Wythoff-Games (Release v1.0.0)
+===========================================================
+
+Author: José Luis Costumero Burgos (ORCID: 0009-0009-6913-6954)
+Repository: https://github.com/jlcostumero/Octet-Wythoff-Games
+
+1. Manuscript, Figures, Datasets, and Documentation (CC-BY-4.0)
+   All prose, mathematical manuscripts, figures, and exact datasets under
+   `publication/`, `data/`, `kb/`, `config/`, and `README.md` are licensed
+   under the Creative Commons Attribution 4.0 International License (CC-BY-4.0):
+   https://creativecommons.org/licenses/by/4.0/
+
+2. Source Code and Verification Suites (MIT License)
+   All Python source code under `core/`, `scripts/`, `tests/`, and `audit/`
+   is licensed under the MIT License:
+
+   Copyright (c) 2026 José Luis Costumero Burgos
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the "Software"), to deal
+   in the Software without restriction, including without limitation the rights
+   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is
+   furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in all
+   copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE.
